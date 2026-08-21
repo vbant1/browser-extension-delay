@@ -125,7 +125,7 @@ function render() {
     $('value').textContent = '—';
     $('manualDelay').value = '';
   }
-  $('set').textContent = setStartedAt == null ? '测量延时' : '测量延时（计时中）';
+  $('set').textContent = '测量延时';
 }
 
 $('enabled').onchange = event => {
