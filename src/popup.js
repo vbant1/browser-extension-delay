@@ -168,20 +168,36 @@ $('reset').onclick = () => {
   if (!current) return;
   current.delay = 0;
   setStartedAt = null;
+  stopSetTicker();
   $('status').textContent = '延时已重置为 0 秒。';
   render();
   commit();
 };
+
+let setTicker = null;
+
+function stopSetTicker() {
+  if (setTicker) {
+    clearInterval(setTicker);
+    setTicker = null;
+  }
+}
 
 $('set').onclick = () => {
   const current = room();
   if (!current) return;
   if (setStartedAt == null) {
     setStartedAt = Date.now();
-    $('status').textContent = '计时开始，再按一次 Set 使用经过的时间。';
+    $('status').textContent = '计时开始，再按一次测量延时键使用经过的时间。已过去 0.0 秒。';
+    setTicker = setInterval(() => {
+      if (setStartedAt == null) return stopSetTicker();
+      const elapsed = ((Date.now() - setStartedAt) / 1000).toFixed(1);
+      $('status').textContent = `计时中，再按一次测量延时键结束。已过去 ${elapsed} 秒。`;
+    }, 100);
   } else {
     current.delay = clampDelay((Date.now() - setStartedAt) / 1000);
     setStartedAt = null;
+    stopSetTicker();
     $('status').textContent = '已将计时时间设为延时。';
     commit();
   }
