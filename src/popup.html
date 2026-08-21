@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>直播延时</title>
+<style>
+body{font:14px system-ui,sans-serif;width:330px;margin:0;padding:14px;color:#202124}h2{margin:0 0 10px;font-size:17px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.rooms{display:flex;gap:6px}.rooms button{flex:1}.room{display:flex;gap:6px;margin:5px 0;align-items:center}.room button{padding:2px 6px}.room-link{color:#06c;text-decoration:underline;cursor:pointer}.delay-off{color:#06c}.delay-on{color:#d00}.value{font-variant-numeric:tabular-nums;font-weight:600;min-width:62px;text-align:right}.buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.buttons button{padding:5px 1px}.status{font-size:12px;color:#5f6368;margin-top:8px}#manualDelay{width:75px}
+</style>
+</head>
+<body>
+<h2>Bilibili Live 延时</h2>
+<div id="rooms"></div>
+<div class="rooms"><button id="addCurrent">添加当前直播间</button></div>
+<div class="row"><label><input id="enabled" type="checkbox"> 启用延时</label><span id="value" class="value">—</span></div>
+<div class="row"><label for="manualDelay">手工输入（秒）</label><input id="manualDelay" type="number" min="0" max="179" step="0.001"><button id="applyManual">应用</button></div>
+<div class="buttons"><button data-d="-5">-5s</button><button data-d="-1">-1s</button><button data-d="-0.5">-0.5s</button><button data-d="-0.1">-0.1s</button><button data-d="0.1">+0.1s</button><button data-d="0.5">+0.5s</button><button data-d="1">+1s</button><button data-d="5">+5s</button><button id="reset">Reset</button><button id="set">Set</button></div>
+<div id="status" class="status"></div>
+<script src="delay_logic.js"></script><script src="popup.js"></script>
+</body>
+</html>

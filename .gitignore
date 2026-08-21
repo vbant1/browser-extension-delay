@@ -1,0 +1,5 @@
+node_modules/
+*.zip
+*.crx
+*.log
+.DS_Store

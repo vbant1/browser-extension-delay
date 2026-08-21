@@ -1,0 +1,16 @@
+{
+  "name": "browser-extension-delay",
+  "version": "0.1.0",
+  "description": "Chromium Manifest V3 extension for configurable Bilibili Live audio delay.",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_delay_logic.js",
+    "check": "node --check src/content.js && node --check src/popup.js && node --check src/delay_logic.js",
+    "lint": "eslint src tests",
+    "verify": "npm run test && npm run check && npm run lint"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
