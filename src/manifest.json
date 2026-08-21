@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "permissions": ["storage"],
   "host_permissions": ["https://live.bilibili.com/*"],
-  "action": {"default_popup": "popup.html", "default_title": "Live Delay"},
+  "action": {"default_popup": "popup.html", "default_title": "B站直播延时"},
   "content_scripts": [{
     "matches": ["https://live.bilibili.com/*"],
     "js": ["content.js"],
