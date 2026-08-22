@@ -62,10 +62,11 @@ function render() {
     row.className = 'room';
 
     const select = document.createElement('button');
-    select.textContent = item.id === cfg.selected ? '✓' : '选择';
-    select.title = '选择此直播间的设置';
+    select.textContent = item.id === cfg.selected ? '✓' : '设置';
+    select.title = '设置此直播间的延时';
     select.onclick = () => {
       cfg.selected = item.id;
+      persistConfig();
       render();
       broadcastConfigs();
     };
@@ -80,6 +81,10 @@ function render() {
     link.title = `打开直播间 ${item.id}`;
     link.onclick = event => {
       event.preventDefault();
+      cfg.selected = item.id;
+      persistConfig();
+      render();
+      broadcastConfigs();
       navigateToRoom(item.id);
     };
     label.append(link, document.createTextNode(')'));
