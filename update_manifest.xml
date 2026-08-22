@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
-  <app appid="lbaamnflmechiloeffkkadbhcolegaag">
-    <updatecheck codebase="https://vbant1.github.io/browser-extension-delay/browser-extension-delay-0.1.0.crx" version="0.1.0" />
-  </app>
-</gupdate>

@@ -38,13 +38,12 @@ jobs:
           CRX=$(ls dist/*.crx | head -1)
           python3 scripts/gen_update_manifest.py "$CRX" \
             "https://vbant1.github.io/browser-extension-delay" \
-            --out dist/update_manifest.xml
-          python3 - "${{ steps.appid.outputs.appid }}" <<'EOF'
-          import sys
+            --out=dist/update_manifest.xml
+          APPID=${{ steps.appid.outputs.appid }} python3 - <<'EOF'
+          import os
           from pathlib import Path
-          appid = sys.argv[1]
           p = Path('dist/update_manifest.xml')
-          text = p.read_text().replace('PLACEHOLDER_APP_ID', appid)
+          text = p.read_text().replace('PLACEHOLDER_APP_ID', os.environ['APPID'])
           p.write_text(text)
           print(p.read_text())
           EOF
