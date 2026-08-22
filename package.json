@@ -1,5 +1,5 @@
 {
-  "name": "browser-extension-delay",
+  "name": "bilibili-live-delay",
   "version": "0.1.0",
   "description": "Chromium Manifest V3 extension for configurable Bilibili Live audio delay.",
   "license": "AGPL-3.0-or-later",

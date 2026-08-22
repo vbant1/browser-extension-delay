@@ -1,4 +1,6 @@
-# browser-extension-delay
+# Bilibili-Live-Delay
+
+**B站直播延时神器**
 
 Chromium Manifest V3 extension for configurable Bilibili Live audio delay.
 
