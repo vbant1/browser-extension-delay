@@ -224,8 +224,15 @@ $('addCurrent').onclick = () => currentTab(tab => {
 
 chrome.storage.local.get({ cfg: DEFAULT }, data => {
   cfg = normalizeConfig(data.cfg);
-  render();
-  broadcastConfigs();
+  currentTab(tab => {
+    const id = tabRoomId(tab?.url || '');
+    if (id && configForRoom(cfg, id)) {
+      cfg.selected = id;
+      persistConfig();
+    }
+    render();
+    broadcastConfigs();
+  });
 });
 
 if (typeof module !== 'undefined') module.exports = { tabRoomId, roomNameFromTab };
