@@ -3,16 +3,13 @@
   "name": "Bilibili Live Delay Controller",
   "description": "Add configurable audio delay to Bilibili Live rooms.",
   "version": "0.1.0",
-  "permissions": ["storage", "alarms"],
-  "host_permissions": [
-    "https://live.bilibili.com/*",
-    "https://api.github.com/repos/willowypanda/browser-extension-delay/releases/latest"
-  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://live.bilibili.com/*"],
   "action": {"default_popup": "popup.html", "default_title": "B站直播延时"},
-  "background": {"service_worker": "background.js"},
   "content_scripts": [{
     "matches": ["https://live.bilibili.com/*"],
     "js": ["content.js"],
     "run_at": "document_idle"
   }]
 }
+

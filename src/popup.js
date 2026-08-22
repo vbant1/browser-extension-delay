@@ -227,30 +227,6 @@ $('addCurrent').onclick = () => currentTab(tab => {
   commit();
 });
 
-function renderUpdateBanner() {
-  chrome.storage.local.get({ updateAvailable: false, latestVersion: null, releaseUrl: '#' }, data => {
-    const banner = $('updateBanner');
-    if (!data.updateAvailable || !data.latestVersion) {
-      banner.hidden = true;
-      return;
-    }
-    $('updateLink').textContent = `发现新版本 v${data.latestVersion}，点击前往下载`;
-    $('updateLink').onclick = event => {
-      event.preventDefault();
-      chrome.runtime.sendMessage({ type: 'BLED_OPEN_RELEASE' });
-    };
-    $('updateCheck').onclick = () => {
-      $('updateCheck').textContent = '检查中…';
-      chrome.runtime.sendMessage({ type: 'BLED_CHECK_UPDATE' }, result => {
-        $('updateCheck').textContent = result?.latestVersion
-          ? `最新版本：v${result.latestVersion}`
-          : '已是最新版本';
-      });
-    };
-    banner.hidden = false;
-  });
-}
-
 chrome.storage.local.get({ cfg: DEFAULT }, data => {
   cfg = normalizeConfig(data.cfg);
   currentTab(tab => {
@@ -262,7 +238,6 @@ chrome.storage.local.get({ cfg: DEFAULT }, data => {
     render();
     broadcastConfigs();
   });
-  renderUpdateBanner();
 });
 
 if (typeof module !== 'undefined') module.exports = { tabRoomId, roomNameFromTab };
