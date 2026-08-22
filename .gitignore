@@ -1,5 +1,7 @@
 node_modules/
 *.zip
 *.crx
+*.pem
+dist/
 *.log
 .DS_Store

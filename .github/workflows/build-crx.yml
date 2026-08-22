@@ -1,0 +1,66 @@
+name: Build CRX and publish update manifest to Pages
+
+on:
+  push:
+    branches: [crx_test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install chromium
+        run: sudo apt-get update && sudo apt-get install -y chromium-browser || true
+
+      - name: Restore CRX key
+        run: echo "${{ secrets.CRX_PRIVATE_KEY }}" > crx_test.pem
+
+      - name: Build CRX
+        run: bash scripts/build_crx.sh
+
+      - name: Compute app id
+        id: appid
+        run: echo "appid=$(python3 scripts/crx_appid.py crx_test.pem)" >> "$GITHUB_OUTPUT"
+
+      - name: Generate update manifest
+        run: |
+          CRX=$(ls dist/*.crx | head -1)
+          python3 scripts/gen_update_manifest.py "$(basename "$CRX")" \
+            "https://vbant1.github.io/browser-extension-delay" \
+            --out dist/update_manifest.xml
+          python3 - "$CRX" "${{ steps.appid.outputs.appid }}" <<'EOF'
+          import re, sys
+          from pathlib import Path
+          crx, appid = sys.argv[1], sys.argv[2]
+          p = Path('dist/update_manifest.xml')
+          text = p.read_text().replace('PLACEHOLDER_APP_ID', appid)
+          # Embed the real version from the manifest inside src/ (already in filename).
+          p.write_text(text)
+          print(p.read_text())
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
