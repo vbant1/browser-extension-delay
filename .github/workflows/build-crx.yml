@@ -37,7 +37,7 @@ jobs:
         run: |
           CRX=$(ls dist/*.crx | head -1)
           python3 scripts/gen_update_manifest.py "$CRX" \
-            "https://vbant1.github.io/browser-extension-delay" \
+            "https://vbant1.github.io/Bilibili-Live-Delay" \
             --out=dist/update_manifest.xml
           APPID=${{ steps.appid.outputs.appid }} python3 - <<'EOF'
           import os
